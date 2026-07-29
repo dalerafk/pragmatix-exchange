@@ -206,3 +206,21 @@ This is a portfolio/demo project focused on demonstrating full-stack engineering
 Built by Daler Mukhitdinov.
 
 GitHub: https://github.com/dalerafk
+
+## Screenshots
+
+### Exchange Window
+
+![Exchange Window](screenshots/exchange-window.png)
+
+### Open Orders
+
+![Open Orders](screenshots/open-orders.png)
+
+### Filled Orders
+
+![Filled Orders](screenshots/filled-orders.png)
+
+### Email Verification
+
+![Email Verification](screenshots/verify-email.png)
