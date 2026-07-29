@@ -1,0 +1,187 @@
+
+.container {
+    max-width: 400px;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    background-color: #ffffffc9;
+    position: relative;
+}
+
+.boxTitle {
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.popup {
+    position: absolute;
+    width: 350px;
+    top: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ED4337;
+    color: #FFFFFF;
+    font-size: 14px;
+    padding: 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: opacity 2s ease-in-out, visibility 2s ease-in-out;
+}
+
+.fadeOut {
+    opacity: 0;
+    visibility: hidden;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.NewAccountBlock {
+    font-size: 14px;
+    text-align: left;
+}
+
+.NewAccountBlock__link {
+    color: #007bff;
+    font-weight: bold;
+    margin-left: 5px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.NewAccountBlock__link:hover {
+    color: #085eba;
+}
+
+.disabledButton {
+    background-color: #ccc !important;
+    cursor: not-allowed !important;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-3px);
+    }
+}
+
+.bounce {
+    animation: bounce 0.3s ease-in-out;
+}
+
+.forgotLink {
+    display: block;
+    margin: 5px 0;
+    text-decoration: none;
+    text-align: left;
+    color: #555;
+    font-weight: 400;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.forgotLink:hover {
+    color:#0056b3;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.inputField {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.resetButton {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.resetButton:hover {
+    background-color: #0056b3;
+}
+
+.boxText {
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.successMessage {
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.statusMessageContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    max-width: 220px;
+    background-color: rgba(0, 0, 0, 0.8);
+    line-height: 18px;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    text-align: left; 
+    z-index: 1100;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Show the message with fade-in effect */
+    .statusMessageContainer.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.closeModalButton {
+    width: 100px;
+    margin: 20px 0;
+    background-color: #fff;
+    color: #848282;
+    border: 0.8px solid #848282;
+    border-radius: 22px;
+}
+
+.closeModalButton:hover {
+    background: #cccccc0e;
+}   
