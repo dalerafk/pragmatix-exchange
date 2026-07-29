@@ -12,6 +12,7 @@ const FALLBACK_USER_ID = "demo-user";
 
 const formatPrice = (value) => Number(value || 0).toFixed(8);
 const formatAmount = (value) => Number(value || 0).toLocaleString();
+const getOrderPrice = (order) => Number(order?.name ?? order?.price ?? 0);
 const makeOrderId = () => `ord_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 
 const stripHtml = (value) => {
@@ -146,6 +147,16 @@ const Exchange = () => {
   ]);
   const [openOrders, setOpenOrders] = useState([]);
   const [filledOrders, setFilledOrders] = useState([]);
+
+  const sortedSellOrders = useMemo(
+    () => [...sellOrders].sort((first, second) => getOrderPrice(first) - getOrderPrice(second)),
+    [sellOrders]
+  );
+
+  const sortedBuyOrders = useMemo(
+    () => [...buyOrders].sort((first, second) => getOrderPrice(second) - getOrderPrice(first)),
+    [buyOrders]
+  );
 
   useEffect(() => {
     chartIntervalRef.current = chartInterval;
@@ -704,8 +715,13 @@ const Exchange = () => {
           </div>
 
           <div>
-            <strong className={priceChange24h.color === "red" ? styles.negative : styles.positive}>
-              {priceChange24h.sign}{priceChange24h.changeAmount} ({priceChange24h.sign}{priceChange24h.change}%)
+            <strong
+              className={`${styles.priceChangeValue} ${
+                priceChange24h.color === "red" ? styles.negative : styles.positive
+              }`}
+            >
+              <span>{priceChange24h.sign}{priceChange24h.changeAmount}</span>
+              <span>({priceChange24h.sign}{priceChange24h.change}%)</span>
             </strong>
             <span>24h price</span>
           </div>
@@ -849,11 +865,11 @@ const Exchange = () => {
           </div>
 
           <div className={styles.orderBookList}>
-            {sellOrders.map((order, index) => (
+            {sortedSellOrders.map((order, index) => (
               <button
                 key={order.orderid || `sell-${index}`}
                 className={styles.orderBookRow}
-                onClick={() => setLimitPrice(String(order.name))}
+                onClick={() => setLimitPrice(formatPrice(order.name))}
               >
                 <div
                   className={styles.sellDepth}
@@ -870,11 +886,11 @@ const Exchange = () => {
           </div>
 
           <div className={styles.orderBookList}>
-            {buyOrders.map((order, index) => (
+            {sortedBuyOrders.map((order, index) => (
               <button
                 key={order.orderid || `buy-${index}`}
                 className={styles.orderBookRow}
-                onClick={() => setLimitPrice(String(order.name))}
+                onClick={() => setLimitPrice(formatPrice(order.name))}
               >
                 <div
                   className={styles.buyDepth}

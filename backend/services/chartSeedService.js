@@ -61,3 +61,32 @@ async function seedDemoChartHistory() {
 module.exports = {
   seedDemoChartHistory,
 };
+
+if (require.main === module) {
+  const path = require("path");
+  const mongoose = require("mongoose");
+
+  require("dotenv").config({
+    path: path.resolve(__dirname, "../.env"),
+  });
+
+  async function run() {
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI is not defined in backend/.env");
+    }
+
+    try {
+      await mongoose.connect(process.env.MONGO_URI);
+      console.log(`✅ Connected to MongoDB database: ${mongoose.connection.name}`);
+
+      await seedDemoChartHistory();
+    } finally {
+      await mongoose.disconnect();
+    }
+  }
+
+  run().catch((error) => {
+    console.error("❌ Chart history seed failed:", error.message);
+    process.exitCode = 1;
+  });
+}

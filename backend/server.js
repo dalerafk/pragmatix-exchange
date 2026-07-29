@@ -13,7 +13,7 @@ require("dotenv").config();
 
 const app = express();
 
-const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3001";
+const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 
 // ✅ CORS Configuration
 const corsOptions = {

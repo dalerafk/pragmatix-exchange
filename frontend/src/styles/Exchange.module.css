@@ -176,7 +176,7 @@ input {
 .marketStats {
   min-width: 0;
   display: grid;
-  grid-template-columns: 22% 15% 15% 15%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
   gap: 10px;
   padding: 5px 10px;
@@ -203,6 +203,23 @@ input {
 .marketStats span {
   font-size: 12px;
   color: #bababa;
+}
+
+.marketStats .priceChangeValue {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  font-size: clamp(14px, 1.25vw, 18px);
+  font-variant-numeric: tabular-nums;
+}
+
+.marketStats .priceChangeValue span {
+  color: inherit;
+  font-size: inherit;
 }
 
 .exchangeGrid {
@@ -238,6 +255,9 @@ input {
 .orderBookPanel {
   grid-column: 2;
   grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  height: 640px;
   border-right: 1px solid rgb(50, 53, 61);
   border-bottom: 1px solid rgb(50, 53, 61);
   min-height: 640px;
@@ -476,7 +496,7 @@ input {
   height: 25px;
   border-bottom: 1px solid rgb(50, 53, 61);
   display: grid;
-  grid-template-columns: 50% 50%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   padding: 0 30px;
   font-size: 13px;
@@ -484,8 +504,16 @@ input {
 }
 
 .orderBookList {
-  max-height: 260px;
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
   overflow: auto;
+}
+
+.orderBookPanel .cardHeader,
+.orderBookHeader,
+.spread {
+  flex: 0 0 auto;
 }
 
 .orderBookList::-webkit-scrollbar,
@@ -506,9 +534,9 @@ input {
   width: 100%;
   height: 22px;
   min-height: 22px;
-  padding: 0 5px 0 30px;
+  padding: 0 30px;
   display: grid;
-  grid-template-columns: 50% 50%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   background-color: rgb(30, 32, 37);
   border: none;
@@ -559,13 +587,16 @@ input {
   height: 25px;
   border-top: 1px solid rgb(50, 53, 61);
   border-bottom: 1px solid rgb(50, 53, 61);
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-between;
-  padding-left: 30px;
-  padding-right: 10px;
+  padding: 0 30px;
   font-size: 12px;
   box-sizing: border-box;
+}
+
+.spread strong {
+  text-align: left;
 }
 
 .chartHeader {
